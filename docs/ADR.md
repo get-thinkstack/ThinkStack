@@ -402,6 +402,7 @@ working build resolved (checked identical on all three platforms).
 **Consequences.** A range is a promise that every future release will work,
 which nobody can make. Upgrades now fail in a PR instead of at a tester's desk.
 (Commit `c167529`.)
+**Status, 2026-12-08:** extended to the embedding stack's own dependencies (transformers, huggingface-hub, tokenizers, safetensors). transformers 5.27.0 arrived between two builds, pulled in `kernels`, and every frozen backend failed ingest on all three platforms, from a commit that changed no Python. A pinned direct dependency does not pin what it brings with it.
 
 ## 2026-08-01: theme membership comes from embeddings, not the model
 
