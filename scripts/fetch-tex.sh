@@ -65,7 +65,9 @@ else
     trap 'rm -rf "$TMP"' EXIT
     curl -fsSL --retry 3 --retry-delay 5 -o "$TMP/tectonic.$ARCHIVE" "$URL"
     if [ "$ARCHIVE" = "zip" ]; then
-        unzip -q -o "$TMP/tectonic.$ARCHIVE" -d "$TMP"
+        # not `unzip`: the Windows runner image dropped it in December 2026.
+        # The build already needs Python, which reads zip files itself.
+        python -m zipfile -e "$TMP/tectonic.$ARCHIVE" "$TMP"
     else
         tar xzf "$TMP/tectonic.$ARCHIVE" -C "$TMP"
     fi
