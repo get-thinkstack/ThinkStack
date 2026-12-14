@@ -13,6 +13,14 @@ pdfplumber==0.11.10
 
 # ── local embeddings (pulls in torch) ────────────────────
 sentence-transformers==5.6.1
+# Its dependencies are pinned too, at the versions the last working build
+# froze. transformers 5.27.0 / huggingface-hub 2.6.0 arrived between two builds
+# and pulled in `kernels`, whose data PyInstaller did not collect: the frozen
+# backend failed every ingest on all three platforms (2026-12-08).
+transformers==5.23.0
+huggingface-hub==2.4.0
+tokenizers==0.23.3
+safetensors==0.8.0
 
 # ── text ─────────────────────────────────────────────────
 # rank-bm25 removed with the hybrid/RRF search path: search is now purely
