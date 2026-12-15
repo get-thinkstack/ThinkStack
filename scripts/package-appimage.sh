@@ -30,12 +30,20 @@ fi
 ICON="$(find "$APPDIR" -maxdepth 1 -name '*.png' 2>/dev/null | head -1)"
 [ -n "$ICON" ] && cp -f "$ICON" "$APPDIR/tauri-app.png"
 
-# fetch appimagetool once (cached under .build-tmp)
-TOOL="${APPIMAGETOOL:-$PWD/.build-tmp/appimagetool}"
+# Tauri writes AppRun as 0770. An AppImage is run by whoever downloaded it, and
+# appimagetool refuses to package a file they could not read or execute.
+chmod -R a+rX "$APPDIR"
+
+# fetch appimagetool once (cached under .build-tmp). A numbered release, never
+# `continuous`: that tag is rebuilt in place, and its 2026-11-06 build failed a
+# release none of our changes had touched. The version is in the file name so a
+# bump is not satisfied by an older cached copy.
+APPIMAGETOOL_VERSION="1.9.1"
+TOOL="${APPIMAGETOOL:-$PWD/.build-tmp/appimagetool-$APPIMAGETOOL_VERSION}"
 if [ ! -x "$TOOL" ]; then
     mkdir -p "$(dirname "$TOOL")"
-    curl -sSL -o "$TOOL" \
-        https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+    curl -fsSL --retry 3 --retry-delay 5 -o "$TOOL" \
+        "https://github.com/AppImage/appimagetool/releases/download/$APPIMAGETOOL_VERSION/appimagetool-x86_64.AppImage"
     chmod +x "$TOOL"
 fi
 
