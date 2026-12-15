@@ -229,7 +229,7 @@ jobs:
       # the normal consent boundary for downloads after installation.
       - name: Cache models
         if: ${{ !inputs.skip_models }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: data/models
           key: models-${{ hashFiles('release.config.json') }}
